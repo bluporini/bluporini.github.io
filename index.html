@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Brian Luporini</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Brian Luporini, Licenciado en Matemática. Desarrollo de software y análisis de datos. Proyectos, experiencia y contacto.">
+    <meta name="author" content="Brian Luporini">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <header>
+        <h1>Brian Luporini</h1>
+        <p class="subtitulo">Licenciado en Matemática · Desarrollo de software y análisis de datos</p>
+        <ul class="contacto">
+            <li>
+                <a href="https://www.linkedin.com/in/brianluporini" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/bluporini" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                </a>
+            </li>
+        </ul>
+    </header>
+
+    <main>
+
+        <section id="perfil">
+            <div class="pestanas" role="tablist">
+                <button role="tab" aria-selected="true"  aria-controls="panel-sobre-mi">Sobre mí</button>
+                <button role="tab" aria-selected="false" aria-controls="panel-formacion">Formación</button>
+                <button role="tab" aria-selected="false" aria-controls="panel-experiencia">Experiencia laboral</button>
+            </div>
+
+            <div class="panel" id="panel-sobre-mi" role="tabpanel">
+                <p>Soy Licenciado en Matemática por la Universidad Nacional de Rosario y estoy terminando mi doctorado. Durante la investigación me di cuenta de que lo que más disfruto es llevar ideas abstractas a algo concreto: un programa, un análisis, una herramienta que alguien usa.</p>
+
+                <p>Hoy me dedico al desarrollo de software y al análisis de datos. Mi proyecto más completo es un <a href="#proyectos">sistema de gestión</a> que diseñé y desarrollé para un comercio de indumentaria, que lo usa todos los días para manejar stock, ventas y caja.</p>
+
+                <p>Doy clases en la universidad desde hace ocho años; actualmente soy Jefe de Trabajos Prácticos en la FCEIA.</p>
+
+                <p>Sigo formándome en inteligencia artificial y ciencias de la computación, y me interesan los problemas donde se cruzan la matemática, los datos y la programación.</p>
+            </div>
+
+            <div class="panel" id="panel-formacion" role="tabpanel" hidden>
+
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Doctorado en Matemática</h3>
+                        <span class="fecha">2021 – 2027</span>
+                    </div>
+                    <p class="institucion">Universidad Nacional de Rosario</p>
+                </div>
+
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Licenciatura en Matemática</h3>
+                        <span class="fecha">2014 – 2020</span>
+                    </div>
+                    <p class="institucion">Universidad Nacional de Rosario</p>
+                </div>
+
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Tecnicatura Universitaria en Inteligencia Artificial</h3>
+                        <span class="fecha">2024 – actualidad</span>
+                    </div>
+                    <p class="institucion">Universidad Nacional de Rosario</p>
+                </div>
+
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Licenciatura en Ciencias de la Computación</h3>
+                        <span class="fecha">2026 – actualidad</span>
+                    </div>
+                    <p class="institucion">Universidad Nacional de Rosario</p>
+                </div>
+
+            </div>
+
+            <div class="panel" id="panel-experiencia" role="tabpanel" hidden>
+                
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Docente universitario</h3>
+                        <span class="fecha">2021 – actualidad</span>
+                    </div>
+                    <p class="institucion">FCEIA – Universidad Nacional de Rosario</p>
+                    <p>Jefe de Trabajos Prácticos. Dicto Álgebra Lineal, Métodos Numéricos, Análisis
+                    Matemático y Lógica en carreras de Computación, IA, Ingeniería, Matemática y Física.</p>
+                </div>
+
+                <div class="item">
+                    <div class="item-encabezado">
+                        <h3>Becario doctoral</h3>
+                        <span class="fecha">2020 – 2026</span>
+                    </div>
+                    <p class="institucion">CONICET · FCEIA – Universidad Nacional de Rosario</p>
+                    
+                    <p>Investigación en geometría diferencial. Publiqué dos preprints en arXiv (<a href="https://arxiv.org/abs/2509.10622" target="_blank" rel="noopener" title="The distribution of symmetry of Lorentzian naturally reductive nilmanifolds">2025</a> y <a href="https://arxiv.org/abs/2607.18017" target="_blank" rel="noopener" title="On the structure of 2-step nilpotent Lorentzian naturally reductive Lie groups">2026</a>) y presenté resultados en congresos nacionales e internacionales.</p>
+
+                    <p><i class="fa-brands fa-orcid" aria-hidden="true"></i> <a href="https://orcid.org/0009-0003-5935-0582" target="_blank" rel="noopener">Perfil ORCID</a></p>
+                </div>
+            
+            </div>
+        </section>
+
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+
+            <article class="proyecto">
+                <h3>Sistema de gestión para un comercio</h3>
+
+                <p>Sistema que diseñé y desarrollé para un comercio de indumentaria que lo usa todos los días. Relevé los requerimientos con la dueña y hoy el sistema maneja stock por variantes, ventas en el local y online, cambios y devoluciones, caja diaria y estadísticas.</p>
+
+                <ul class="etiquetas">
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>SQLite</li>
+                    <li>JavaScript</li>
+                    <li>pytest</li>
+                    <li>GitHub Actions</li>
+                </ul>
+
+                <p class="enlaces">
+                    <a href="https://gestiondelocal-bluporini.onrender.com" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                        Ver demo
+                    </a>
+                    <a href="https://github.com/bluporini/gestion-de-local" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        Ver código
+                    </a>
+                </p>
+
+                <img src="img/gestion-dashboard.png" alt="Panel principal del sistema con ventas, ingresos y el historial de ventas del día">
+
+            </article>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+
+            <form class="formulario" action="https://formspree.io/f/mjyrvazv" method="POST">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+
+                <label for="email">Mail</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+                <!-- Campo trampa para robots: las personas no lo ven -->
+                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </section>
+
+    </main>
+
+
+
+    <footer>
+        <p>© 2026 Brian Luporini</p>
+    </footer>
+    
+</body>
+
+
+</html>

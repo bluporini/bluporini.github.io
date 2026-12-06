@@ -1,0 +1,391 @@
+/* ==========================================================================
+   1. Variables
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Fondos */
+    --color-fondo: #11161d;         /* azul casi negro: menos duro que el negro puro */
+    --color-superficie: #1a212b;    /* tarjetas de proyectos, bloques destacados */
+    --color-borde: #2a3340;         /* líneas divisorias y bordes sutiles */
+
+    /* Texto */
+    --color-texto: #d8dde4;         /* texto principal: gris claro, no blanco puro */
+    --color-texto-suave: #9aa5b1;   /* fechas, aclaraciones, texto secundario */
+
+    /* Acento */
+    --color-acento: #7ea6d8;        /* títulos y enlaces: tu azul, aclarado para fondo oscuro */
+    --color-acento-fuerte: #193C6E; /* tu azul original: fondos de botones o etiquetas */
+}
+
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Charter, "Bitstream Charter", "XCharter", Cambria, Georgia, serif;
+    max-width: 48rem;         /* ancho de lectura */
+    margin: 0 auto;           /* centrar */
+    padding: 2rem 1.25rem;    /* aire en los bordes */
+    line-height: 1.6;         /* interlineado */
+}
+
+/* Enlaces dentro del texto (el azul por defecto casi no se ve sobre fondo oscuro) */
+a {
+    color: var(--color-acento);
+}
+
+
+/* ==========================================================================
+   3. Encabezado y títulos
+   ========================================================================== */
+
+h1 {
+    color: var(--color-acento);
+    font-weight: normal;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+    color: var(--color-texto-suave);
+    font-size: 1.15rem;
+    margin-top: 0;
+}
+
+.contacto {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1rem 0 0;
+}
+
+.contacto a {
+    color: var(--color-texto-suave);
+    text-decoration: none;
+}
+
+.contacto a:hover {
+    color: var(--color-acento);
+}
+
+.contacto i {
+    margin-right: 0.3rem;
+}
+
+h2 {
+    color: var(--color-acento);
+    font-weight: normal;
+    font-size: 1.6rem;
+    margin-top: 3rem;         /* separa cada sección de la anterior */
+}
+
+
+/* ==========================================================================
+   4. Pestañas (Sobre mí / Formación / Experiencia)
+   ========================================================================== */
+
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-borde);
+    margin: 2rem 0 1.5rem;
+}
+
+.pestanas button {
+    font: inherit;                    /* los botones no heredan la fuente: hay que pedírselo */
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-texto-suave);
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;                  /* manito al pasar el mouse */
+}
+
+.pestanas button:hover {
+    color: var(--color-texto);
+}
+
+.pestanas button[aria-selected="true"] {
+    color: var(--color-acento);
+    border-bottom-color: var(--color-acento);
+}
+
+
+/* ==========================================================================
+   5. Ítems de formación y experiencia
+   ========================================================================== */
+
+.item {
+    border-left: 2px solid var(--color-borde);  /* línea vertical tipo "línea de tiempo" */
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.item-encabezado {
+    display: flex;
+    justify-content: space-between;  /* título a la izquierda, fecha a la derecha */
+    align-items: baseline;           /* alinea los textos por su línea de base */
+    flex-wrap: wrap;                 /* en el celular, la fecha baja abajo del título */
+    gap: 0 1rem;
+}
+
+/* Título de cada ítem (vale para h3 o h4, según cuál uses en el HTML) */
+.item h3,
+.item h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: normal;
+}
+
+.fecha {
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
+
+.institucion {
+    color: var(--color-acento);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.item p {
+    margin: 0.25rem 0 0;
+}
+
+
+/* ==========================================================================
+   6. Tarjetas de proyectos
+   ========================================================================== */
+
+.proyecto {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.proyecto h3 {
+    margin-top: 0;
+    color: var(--color-acento);
+    font-weight: normal;
+    font-size: 1.4rem;
+}
+
+.proyecto img,
+.proyecto video {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Herramientas del proyecto, como pastillas */
+.etiquetas {
+    list-style: none;      /* saca las viñetas */
+    padding: 0;            /* saca la sangría que traen las listas */
+    display: flex;         /* pone los <li> uno al lado del otro */
+    flex-wrap: wrap;       /* si no entran, pasan a la línea siguiente */
+    gap: 0.5rem;           /* espacio entre pastillas */
+}
+
+.etiquetas li {
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;  /* valor muy grande = extremos totalmente redondos */
+    padding: 0.15rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+}
+
+/* Botones "Ver demo" / "Ver código" */
+.enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;   /* centra verticalmente botones y aclaración */
+    gap: 0.75rem;
+}
+
+.enlaces a {
+    display: inline-flex;      /* ícono y texto en fila */
+    align-items: center;
+    gap: 0.4rem;               /* espacio entre ícono y texto */
+    background-color: var(--color-acento-fuerte);
+    color: var(--color-texto);
+    text-decoration: none;     /* saca el subrayado */
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+}
+
+.enlaces a:hover {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+.aclaracion {
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+}
+
+/* Los tres paneles se apilan en la misma celda: la sección mide lo que el más alto */
+#perfil {
+    display: grid;
+}
+
+.pestanas,
+.panel {
+    grid-column: 1;
+}
+
+.panel {
+    grid-row: 2;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.panel[hidden] {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* ==========================================================================
+   7. Formulario de contacto
+   ========================================================================== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;   /* un campo debajo del otro */
+    gap: 0.4rem;
+    max-width: 32rem;         /* que los campos no ocupen todo el ancho en escritorio */
+    margin: 0 auto;           /* centra el formulario */
+}
+
+.formulario label {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-top: 0.6rem;       /* separa cada par etiqueta-campo del anterior */
+}
+
+.formulario input,
+.formulario textarea {
+    font: inherit;            /* como los botones, los campos no heredan la fuente */
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+}
+
+.formulario textarea {
+    resize: vertical;         /* solo se puede agrandar para abajo, no a lo ancho */
+    min-height: 8rem;
+}
+
+/* Campo activo (donde está escribiendo el visitante) */
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 3px rgba(126, 166, 216, 0.25);
+}
+
+.formulario button {
+    align-self: center;       /* botón centrado, sin estirarse a todo el ancho */
+    margin-top: 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--color-texto);
+    background-color: var(--color-acento-fuerte);
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+}
+
+/* ==========================================================================
+   8. Pie de página
+   ========================================================================== */
+
+footer {
+    text-align: center;
+    color: var(--color-texto-suave);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--color-borde);
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+}
+
+/* ==========================================================================
+   9. Animaciones
+   ========================================================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);   /* empieza 12px más abajo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header > * {
+    animation: aparecer 0.7s ease-out both;
+}
+
+header .subtitulo { animation-delay: 0.15s; }
+header .contacto  { animation-delay: 0.3s; }
+
+/* Contenido de las pestañas: aparece en cascada al abrir cada panel */
+@keyframes deslizar {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.panel:not([hidden]) > * {
+    animation: deslizar 0.5s ease-out both;
+}
+
+.panel:not([hidden]) > :nth-child(2) { animation-delay: 0.1s; }
+.panel:not([hidden]) > :nth-child(3) { animation-delay: 0.2s; }
+.panel:not([hidden]) > :nth-child(4) { animation-delay: 0.3s; }
+
+/* Secciones que aparecen al hacer scroll */
+.revelar {
+    opacity: 0;
+    transform: translateX(-40px);     /* empieza 40px a la izquierda */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.revelar.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Siempre al final: sin animaciones para quien pidió reducir el movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
