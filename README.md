@@ -2,7 +2,7 @@
 
 Mi página personal: presentación, formación, experiencia y proyectos.
 
-🔗 **https://bluporini.github.io**
+🔗 **https://brianluporini.com.ar**
 
 ## Licencia
 
