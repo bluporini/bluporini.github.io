@@ -53,18 +53,6 @@
     <header>
         <h1>Brian Luporini</h1>
         <p class="subtitulo">Licenciado en Matemática · Desarrollo de software y análisis de datos</p>
-        <ul class="contacto">
-            <li>
-                <a href="https://www.linkedin.com/in/brianluporini" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
-                </a>
-            </li>
-            <li>
-                <a href="https://github.com/bluporini" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-                </a>
-            </li>
-        </ul>
     </header>
 
     <main>
@@ -186,21 +174,50 @@
         <section id="contacto">
             <h2>Contacto</h2>
 
-            <form class="formulario" action="https://formspree.io/f/mjyrvazv" method="POST">
-                <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+            <div class="columnas">
+                <ul class="contacto">
+                    <li>
+                        <i class="fa-solid fa-envelope fa-fw" aria-hidden="true"></i>
+                        <span id="direccion-mail">contacto@brianluporini.com.ar</span>
+                        <button type="button" id="copiar-mail" aria-label="Copiar mail">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        </button>
+                        <span id="aviso-copiado" class="solo-lector" role="status"></span>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/brianluporini" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linkedin fa-fw" aria-hidden="true"></i>
+                            linkedin.com/in/brianluporini
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/bluporini" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github fa-fw" aria-hidden="true"></i>
+                            github.com/bluporini
+                        </a>
+                    </li>
+                </ul>
 
-                <label for="email">Mail</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
+                <div class="columna-formulario">
+                    <p class="invitacion">También podés escribirme por acá:</p>
 
-                <label for="mensaje">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    <form class="formulario" action="https://formspree.io/f/mjyrvazv" method="POST">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
 
-                <!-- Campo trampa para robots: las personas no lo ven -->
-                <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off">
+                        <label for="email">Mail</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
 
-                <button type="submit">Enviar mensaje</button>
-            </form>
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+                        <!-- Campo trampa para robots: las personas no lo ven -->
+                        <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off">
+
+                        <button type="submit">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
         </section>
 
     </main>

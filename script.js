@@ -16,6 +16,29 @@ botones.forEach(function (boton, i) {
     });
 });
 
+// Botón para copiar el mail de contacto
+const direccionMail = document.getElementById('direccion-mail');
+const botonCopiar = document.getElementById('copiar-mail');
+const avisoCopiado = document.getElementById('aviso-copiado');
+const iconoCopiar = botonCopiar.querySelector('i');
+let esperaCopiar = null;
+
+botonCopiar.addEventListener('click', async function () {
+    try {
+        await navigator.clipboard.writeText(direccionMail.textContent);
+        iconoCopiar.className = 'fa-solid fa-check';
+        avisoCopiado.textContent = 'Mail copiado';
+        clearTimeout(esperaCopiar);
+        esperaCopiar = setTimeout(function () {
+            iconoCopiar.className = 'fa-regular fa-copy';
+            avisoCopiado.textContent = '';
+        }, 2000);
+    } catch (error) {
+        // Si el navegador no deja copiar, el texto queda seleccionado para hacerlo a mano
+        window.getSelection().selectAllChildren(direccionMail);
+    }
+});
+
 // Secciones que aparecen al hacer scroll
 const secciones = document.querySelectorAll('#proyectos, #contacto');
 
