@@ -34,6 +34,13 @@ body {
     line-height: 1.6;         /* interlineado */
 }
 
+/* Desplazamiento suave al ir a una sección, salvo que se haya pedido menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 /* Enlaces dentro del texto (el azul por defecto casi no se ve sobre fondo oscuro) */
 a {
     color: var(--color-acento);
@@ -106,12 +113,40 @@ h2 {
    4. Pestañas (Sobre mí / Formación / Experiencia)
    ========================================================================== */
 
-.pestanas {
+/* Pestañas y, a continuación, el enlace a Contacto */
+.barra {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     border-bottom: 1px solid var(--color-borde);
     margin: 1rem 0 1.5rem;
+}
+
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.acceso {
+    color: var(--color-texto-suave);
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;  /* mismo espacio que las pestañas */
+}
+
+.acceso:hover {
+    color: var(--color-acento);
+}
+
+/* En celulares, Contacto comparte línea con las últimas pestañas */
+@media (max-width: 30rem) {
+    .pestanas {
+        display: contents;
+    }
+}
+
+#contacto {
+    scroll-margin-top: 2rem;  /* que el título no quede pegado arriba al llegar */
 }
 
 .pestanas button {
@@ -254,7 +289,7 @@ h2 {
     display: grid;
 }
 
-.pestanas,
+.barra,
 .panel {
     grid-column: 1;
 }
@@ -268,6 +303,121 @@ h2 {
     display: block;
     visibility: hidden;
     opacity: 0;
+}
+
+/* CV: ocupa el alto que definen las otras pestañas y se recorre adentro */
+#panel-cv {
+    contain: size;            /* su alto no cuenta para el tamaño del cuadro */
+    position: relative;
+}
+
+#panel-cv[hidden] {
+    display: none;            /* la imagen no se descarga hasta abrir la pestaña */
+}
+
+.visor-cv {
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
+    background-color: white;  /* sigue el blanco de la hoja */
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.visor-cv img {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding-bottom: 2.5rem;   /* que el botón no tape la última línea */
+}
+
+/* Botón de descarga, fijo sobre la esquina de abajo */
+#panel-cv .enlaces {
+    position: absolute;
+    right: 1.75rem;
+    bottom: 1rem;
+    margin: 0;
+}
+
+/* Habilidades: un recuadro por área, con los íconos en fila */
+.grupos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+
+.grupo {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+
+.grupo h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-acento);
+    font-weight: normal;
+    font-size: 1.1rem;
+}
+
+.grupo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.grupo li {
+    position: relative;       /* referencia para ubicar el nombre */
+    color: var(--color-texto-suave);
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+.grupo li:hover,
+.grupo li:focus {
+    color: var(--color-acento);
+}
+
+/* Racket y Haskell: Font Awesome no los tiene, van dibujados en el HTML */
+.grupo svg {
+    display: block;
+    width: 1.6rem;
+    height: 1.4em;            /* mismo alto que los demás íconos */
+    margin: 0 0.2rem;
+    fill: currentColor;
+}
+
+.grupo .calado {
+    fill: none;
+    stroke: var(--color-superficie);
+    stroke-width: 2.4;
+}
+
+/* Nombre: aparece debajo del ícono al pasar el mouse, tocarlo o llegar con el teclado */
+.grupo li span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    padding: 0.1rem 0.6rem;
+    background-color: var(--color-acento-fuerte);
+    border-radius: 4px;
+    color: var(--color-texto);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.grupo li:hover span,
+.grupo li:focus span {
+    opacity: 1;
 }
 
 /* ==========================================================================
@@ -310,7 +460,7 @@ h2 {
     align-items: center;
     flex-wrap: wrap;          /* en pantallas muy angostas, el botón baja de línea */
     gap: 0 0.6rem;
-    min-height: 2.5rem;       /* mismo alto para las tres filas */
+    min-height: 2.5rem;       /* mismo alto para todas las filas */
 }
 
 .contacto li > i {

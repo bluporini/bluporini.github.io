@@ -59,10 +59,15 @@
     <main>
 
         <section id="perfil">
-            <div class="pestanas" role="tablist">
-                <button role="tab" aria-selected="true"  aria-controls="panel-sobre-mi">Sobre mí</button>
-                <button role="tab" aria-selected="false" aria-controls="panel-formacion">Formación</button>
-                <button role="tab" aria-selected="false" aria-controls="panel-experiencia">Experiencia laboral</button>
+            <div class="barra">
+                <div class="pestanas" role="tablist">
+                    <button role="tab" aria-selected="true"  aria-controls="panel-sobre-mi">Sobre mí</button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-formacion">Formación</button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-experiencia">Experiencia laboral</button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-cv">CV</button>
+                </div>
+
+                <a class="acceso" href="#contacto">Contacto</a>
             </div>
 
             <div class="panel" id="panel-sobre-mi" role="tabpanel">
@@ -70,7 +75,7 @@
 
                 <p>Hoy me dedico al desarrollo de software y al análisis de datos. Mi proyecto más completo es un <a href="#proyectos">sistema de gestión</a> que diseñé y desarrollé para un comercio de indumentaria, que lo usa todos los días para manejar stock, ventas y caja.</p>
 
-                <p>Doy clases en la universidad desde hace ocho años; actualmente soy Jefe de Trabajos Prácticos en la FCEIA.</p>
+                <p>Doy clases en la universidad desde hace nueve años; actualmente soy Jefe de Trabajos Prácticos en la FCEIA.</p>
 
                 <p>Sigo formándome en inteligencia artificial y ciencias de la computación, y me interesan los problemas donde se cruzan la matemática, los datos y la programación.</p>
             </div>
@@ -116,7 +121,7 @@
                 <div class="item">
                     <div class="item-encabezado">
                         <h3>Docente universitario</h3>
-                        <span class="fecha">2021 – actualidad</span>
+                        <span class="fecha">2018 – actualidad</span>
                     </div>
                     <p class="institucion">FCEIA – Universidad Nacional de Rosario</p>
                     <p>Jefe de Trabajos Prácticos. Dicto Álgebra Lineal, Métodos Numéricos, Análisis
@@ -135,6 +140,21 @@
                     <p><i class="fa-brands fa-orcid" aria-hidden="true"></i> <a href="https://orcid.org/0009-0003-5935-0582" target="_blank" rel="noopener">Perfil ORCID</a></p>
                 </div>
             
+            </div>
+
+            <div class="panel" id="panel-cv" role="tabpanel" hidden>
+                <div class="visor-cv" tabindex="0" role="region" aria-label="Vista del CV">
+                    <a href="cv-brian-luporini.pdf" target="_blank" rel="noopener">
+                        <img src="img/cv.webp" width="1538" height="2175" loading="lazy" alt="CV de Brian Luporini (abre el PDF completo, con el texto)">
+                    </a>
+                </div>
+
+                <p class="enlaces">
+                    <a href="cv-brian-luporini.pdf" download>
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                        Descargar PDF
+                    </a>
+                </p>
             </div>
         </section>
 
@@ -170,6 +190,79 @@
                 <img src="img/gestion-dashboard.png" alt="Panel principal del sistema con ventas, ingresos y el historial de ventas del día">
 
             </article>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+
+            <div class="grupos">
+                <div class="grupo">
+                    <h3>Lenguajes</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i><span>Python</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-c fa-fw" aria-hidden="true"></i><span>C</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-terminal fa-fw" aria-hidden="true"></i><span>Bash</span></li>
+                        <li tabindex="0">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="11"/>
+                                <path class="calado" d="M7 3.5C12 6 15.5 13 17 22M11.8 10.5C9.5 13 7.5 16.5 6 21"/>
+                            </svg>
+                            <span>Racket</span>
+                        </li>
+                        <li tabindex="0">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M0 20.5 5.7 12 0 3.5h4.2L9.9 12l-5.7 8.5zM5.7 20.5l5.7-8.5-5.7-8.5h4.2l11.4 17h-4.2L13.5 15.2 9.9 20.5zM19.4 15.5l-1.9-2.8H24v2.8zM16.6 11.3l-1.9-2.8H24v2.8z"/>
+                            </svg>
+                            <span>Haskell</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="grupo">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-brands fa-html5 fa-fw" aria-hidden="true"></i><span>HTML</span></li>
+                        <li tabindex="0"><i class="fa-brands fa-css3-alt fa-fw" aria-hidden="true"></i><span>CSS</span></li>
+                    </ul>
+                </div>
+
+                <div class="grupo">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-solid fa-bolt fa-fw" aria-hidden="true"></i><span>FastAPI</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-gears fa-fw" aria-hidden="true"></i><span>APIs REST</span></li>
+                    </ul>
+                </div>
+
+                <div class="grupo">
+                    <h3>Bases de datos</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-solid fa-table fa-fw" aria-hidden="true"></i><span>SQL</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i><span>Supabase (PostgreSQL)</span></li>
+                    </ul>
+                </div>
+
+                <div class="grupo">
+                    <h3>Análisis de datos</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-solid fa-table-cells fa-fw" aria-hidden="true"></i><span>Pandas</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-calculator fa-fw" aria-hidden="true"></i><span>NumPy</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-square-root-variable fa-fw" aria-hidden="true"></i><span>SciPy</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-chart-line fa-fw" aria-hidden="true"></i><span>Matplotlib</span></li>
+                        <li tabindex="0"><i class="fa-solid fa-chart-column fa-fw" aria-hidden="true"></i><span>Seaborn</span></li>
+                    </ul>
+                </div>
+
+                <div class="grupo">
+                    <h3>Herramientas</h3>
+                    <ul>
+                        <li tabindex="0"><i class="fa-brands fa-linux fa-fw" aria-hidden="true"></i><span>Linux</span></li>
+                        <li tabindex="0"><i class="fa-brands fa-git-alt fa-fw" aria-hidden="true"></i><span>Git</span></li>
+                        <li tabindex="0"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><span>GitHub</span></li>
+                        <li tabindex="0"><i class="fa-brands fa-docker fa-fw" aria-hidden="true"></i><span>Docker</span></li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <section id="contacto">

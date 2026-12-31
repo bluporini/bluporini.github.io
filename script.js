@@ -40,7 +40,7 @@ botonCopiar.addEventListener('click', async function () {
 });
 
 // Secciones que aparecen al hacer scroll
-const secciones = document.querySelectorAll('#proyectos, #contacto');
+const secciones = document.querySelectorAll('#proyectos, #habilidades, #contacto');
 
 const observador = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
